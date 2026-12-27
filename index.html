@@ -103,8 +103,8 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:p
 .two .alt{line-height:1.25}
 .alt:disabled{opacity:.5;cursor:default}
 .tiny{display:none;font-weight:500}
-.seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
-.seats button{background:#fff;border:3px solid var(--ink);padding:8px 6px 6px;display:grid;justify-items:center;gap:4px;background:color-mix(in srgb,var(--p) 40%,#fff)}
+.seats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px;width:100%}
+.seats button{background:#fff;border:3px solid var(--ink);padding:8px 3px 6px;display:grid;justify-items:center;gap:4px;background:color-mix(in srgb,var(--p) 40%,#fff)}
 .seats svg{height:84px;width:auto;max-width:100%;overflow:visible}
 .seats b{font:400 18px/1 "Lilita One",Rubik,sans-serif}
 .seats [aria-pressed=true]{background:var(--p);outline:4px solid var(--ink);outline-offset:1px}
@@ -2602,7 +2602,33 @@ const CH = [
     x: `<path d="M23 72C12 40 34 10 78 4 70 12 84 16 106 12 96 22 108 42 97 70 88 54 58 50 23 72Z" fill="#2fe0c4" ${O}/><path d="M40 44C50 30 62 24 76 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="97" cy="104" r="6" fill="none" stroke="#1e1a28" stroke-width="6.5"/><circle cx="97" cy="104" r="6" fill="none" stroke="#ffcd38" stroke-width="3"/><path d="M27 118Q60 140 93 118" fill="none" stroke="#1e1a28" stroke-width="8"/><path d="M27 118Q60 140 93 118" fill="none" stroke="#ffcd38" stroke-width="4" stroke-dasharray="5 2.5"/>` },
   { n: 'Le caramel', c: '#d09355', d: 'M20 192V98a40 40 0 0 1 80 0V192Z', y: 100, s: 16,
     x: `<path d="M20 98C8 92 8 76 20 72 16 56 32 46 44 51 52 38 72 38 78 50 94 44 108 58 101 72 112 78 112 92 100 98 96 86 88 82 80 80 72 86 64 82 58 78 48 86 38 82 34 82 26 84 22 90 20 98Z" fill="#4f2d1b" ${O}/><circle cx="32" cy="117" r="6" fill="#ff7a5c" opacity=".6"/><circle cx="88" cy="117" r="6" fill="#ff7a5c" opacity=".6"/>` },
-  { n: 'Le vert à lunettes', c: '#5fd07a', d: 'M12 192C8 152 32 124 34 84a26 26 0 0 1 52 0C88 124 112 152 108 192Z', y: 88, s: 13, g: 1, x: '' }
+  { n: 'Le vert à lunettes', c: '#5fd07a', d: 'M12 192C8 152 32 124 34 84a26 26 0 0 1 52 0C88 124 112 152 108 192Z', y: 88, s: 13, g: 1, x: '' },
+  { n: 'La fille toute simple', c: '#ffc9ad', d: 'M24 192V90a36 36 0 0 1 72 0V192Z', y: 96, s: 14, l: 1,
+    b: `<circle cx="60" cy="34" r="15" fill="#2b2340" ${O}/>`,
+    x: `<path d="M22 100C16 62 36 46 60 46S104 62 98 100C95 86 90 78 80 70 66 80 42 80 32 76 26 84 24 92 22 100Z" fill="#2b2340" ${O}/><circle cx="36" cy="113" r="6" fill="#ff7a8a" opacity=".55"/><circle cx="84" cy="113" r="6" fill="#ff7a8a" opacity=".55"/>` },
+  { n: 'La licorne', c: '#f2a7e6', f: '#fffafc', d: 'M20 192V92a40 40 0 0 1 80 0V192Z', y: 90, s: 18, l: 1,
+    b: `<path d="M80 46C104 40 118 58 110 74 122 84 122 100 112 108 120 122 112 136 98 138L84 90Z" fill="#8f7bff" ${O}/><path d="M92 58C104 62 106 72 98 80M98 88C108 94 108 102 100 108" fill="none" stroke="#5fe0d0" stroke-width="6" stroke-linecap="round"/><path d="M24 74L18 38L46 56ZM96 74L102 38L74 56Z" fill="#fffafc" ${O}/>`,
+    o: `<ellipse cx="60" cy="116" rx="25" ry="13" fill="#ffd0e6" stroke-width="3" ${O}/><path d="M51 113v1M69 113v1" ${O}/><path d="M54 121q6 4 12 0" fill="none" stroke-width="3" ${O}/>`,
+    x: `<path d="M50 52 60 4 70 52Z" fill="#ffcd38" ${O}/><path d="M54 36 65 30M57 22 63 18" fill="none" stroke-width="3" ${O}/><path d="M60 48C44 48 34 58 34 72 48 74 58 68 62 60 66 70 78 74 88 72 86 58 76 48 60 48Z" fill="#ff7db8" ${O}/>` },
+  { n: 'Le dragon', c: '#27bfa5', d: 'M18 192V90a42 42 0 0 1 84 0V192Z', y: 84, s: 17, e: '#ffe14a',
+    b: `<path d="M24 142L2 112L13 113L6 92L30 108ZM96 142L118 112L107 113L114 92L90 108Z" fill="#ff8a3a" ${O}/><path d="M32 64C18 52 14 34 20 16 30 30 42 36 52 50ZM88 64C102 52 106 34 100 16 90 30 78 36 68 50Z" fill="#fff1cf" ${O}/>`,
+    o: `<ellipse cx="60" cy="114" rx="28" ry="16" fill="#8fe8d2" stroke-width="3" ${O}/><path d="M50 107v1M70 107v1" ${O}/><path d="M44 117 48 126 52 119ZM68 119 72 126 76 117Z" fill="#fff" stroke-width="2.5" ${O}/><path d="M40 115q20 9 40 0" fill="none" stroke-width="3" ${O}/>`,
+    x: `<path d="M44 54 50 34 56 42 60 26 64 42 70 34 76 54Q60 46 44 54Z" fill="#ff8a3a" ${O}/>` },
+  { n: 'Le fantôme', c: '#c3ccff', f: '#fbfbff', d: 'M18 184V86a42 42 0 0 1 84 0V184q-7 10-14 0t-14 0-14 0-14 0-14 0-14 0Z', y: 90, s: 16,
+    o: `<path d="M52 112a8 8 0 0 1 16 0v5a8 8 0 0 1-16 0Z" fill="#1e1a28"/><path d="M55 120q5-5 10 0-5 5-10 0Z" fill="#ff7d9c"/>`,
+    x: `<ellipse cx="33" cy="107" rx="7" ry="5" fill="#a9b4ff"/><ellipse cx="87" cy="107" rx="7" ry="5" fill="#a9b4ff"/>` },
+  { n: 'La grenouille couronnée', c: '#a8d82f', d: 'M14 192V108C14 92 16 82 22 74A20 20 0 1 1 54 74H66A20 20 0 1 1 98 74C104 82 106 92 106 108V192Z', y: 62, s: 22,
+    o: `<path d="M32 102Q60 126 88 102" fill="none" ${O}/><path d="M55 92v1M65 92v1" ${O}/><circle cx="26" cy="100" r="6" fill="#ff7a5c" opacity=".6"/><circle cx="94" cy="100" r="6" fill="#ff7a5c" opacity=".6"/>`,
+    x: `<path d="M50 71V48L56 56 60 42 64 56 70 48V71Z" fill="#ffcd38" ${O}/><circle cx="60" cy="63" r="3" fill="#ff4f7d"/>` },
+  { n: 'Le pingouin', c: '#7f95ff', f: '#3f4f9e', d: 'M18 192V90a42 42 0 0 1 84 0V192Z', y: 90, s: 14,
+    b: `<path d="M22 116C6 130 0 150 6 166 18 162 24 150 24 140ZM98 116C114 130 120 150 114 166 102 162 96 150 96 140Z" fill="#3f4f9e" ${O}/>`,
+    u: `<path d="M60 76C50 60 28 68 29 92 30 116 38 122 38 190H82C82 122 90 116 91 92 92 68 70 60 60 76Z" fill="#fff"/>`,
+    o: `<path d="M49 104Q60 98 71 104L60 118Z" fill="#ffa03a" stroke-width="3" ${O}/>`,
+    x: `<path d="M18 122Q60 138 102 122V136Q60 152 18 136Z" fill="#ff5f57" ${O}/>` },
+  { n: 'Le yéti', c: '#8fdcf2', d: 'M12 192V112L5 105 15 97 11 86 22 81 20 68 32 66 34 54 46 56 52 45 60 52 68 45 74 56 86 54 88 66 100 68 98 81 109 86 105 97 115 105 108 112V192Z', y: 90, s: 14,
+    b: `<path d="M28 72C8 66 0 48 6 30 16 44 28 48 42 56ZM92 72C112 66 120 48 114 30 104 44 92 48 78 56Z" fill="#fff1cf" ${O}/>`,
+    u: `<path d="M60 74C44 64 26 74 28 94 30 116 46 124 60 124S90 116 92 94C94 74 76 64 60 74Z" fill="#ecfbff"/>`,
+    o: `<path d="M47 113 51 104 55 115ZM65 115 69 104 73 113Z" fill="#fff" stroke-width="2.5" ${O}/><path d="M42 111q18 10 36 0" fill="none" ${O}/>`, x: '' }
 ];
 let uid = 0;
 const who = (i, shut) => {
@@ -2733,8 +2759,8 @@ function roomGame() {
    Tous appliquent les mêmes règles de départage, donc arrivent au même résultat. */
 const RELAYS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
 const OLD = 12 * 3600e3, enc = new TextEncoder(), dec = new TextDecoder();
-/* empreinte des mots : deux versions différentes du jeu ne donneraient pas les mêmes mots */
-const DV = [...JSON.stringify(THEMES)].reduce((h, c) => Math.imul(h, 31) + c.charCodeAt(0) | 0, 7) >>> 0;
+/* empreinte des mots et des personnages : deux versions différentes du jeu ne s'accorderaient pas */
+const DV = [...JSON.stringify(THEMES) + CH.length].reduce((h, c) => Math.imul(h, 31) + c.charCodeAt(0) | 0, 7) >>> 0;
 let net = null;
 const online = () => !!net && net.links.some(l => l.ready);
 function packet(type, ...parts) {
@@ -2836,7 +2862,7 @@ function hear(topic, text) {
   if (topic === 'e') {
     if (!o || !int(o.v, 1, 1e6) || typeof o.by !== 'string' || !int(o.round, 0, 1e5) || !int(o.swap, 0, SWAPS) || !(o.at > Date.now() - OLD)) return;
     if (!Array.isArray(o.ids) || !Array.isArray(o.faces) || o.ids.length !== o.faces.length || o.ids.length > 8 || (o.on && o.ids.length < 3)) return;
-    if (!o.ids.every(i => /^[A-Z]{12}$/.test(i)) || !o.faces.every(c => int(c, 0, 7)) || !(o.hit === null || int(o.hit, -1, 7))) return;
+    if (!o.ids.every(i => /^[A-Z]{12}$/.test(i)) || !o.faces.every(c => int(c, 0, CH.length - 1)) || !(o.hit === null || int(o.hit, -1, 7))) return;
     const c = r.state;
     if (c && (o.v < c.v || (o.v === c.v && o.by >= c.by))) return;
     r.state = { v: o.v, by: o.by, at: o.at, on: !!o.on, round: o.round, swap: o.swap, ids: o.ids, faces: o.faces, hit: o.hit };
@@ -2847,7 +2873,7 @@ function hear(topic, text) {
   if (id === ME) { if (!text && mine()) sayMe(); return; }
   if (!o) delete r.people[id];
   else {
-    if (typeof o.t !== 'number' || o.t < Date.now() - OLD || !(o.c === null || int(o.c, 0, 7)) || typeof o.ct !== 'number' || typeof o.d !== 'number') return;
+    if (typeof o.t !== 'number' || o.t < Date.now() - OLD || !(o.c === null || int(o.c, 0, CH.length - 1)) || typeof o.ct !== 'number' || typeof o.d !== 'number') return;
     if (!r.people[id] && Object.keys(r.people).length > 40) return;
     r.people[id] = { t: o.t, c: o.c, ct: o.ct, d: o.d };
   }
@@ -2966,7 +2992,7 @@ const V = {
     const wait = q.length - set.length, note = on ? (r.me >= 0 ? 'La partie est en cours.' : 'Une manche est en cours. Tu joueras à la prochaine.') : q.length < 3 ? `Encore ${3 - q.length} ${q.length === 2 ? 'joueur' : 'joueurs'} au minimum pour commencer.` : wait ? `${wait} ${wait > 1 ? 'joueurs choisissent' : 'joueur choisit'} encore son personnage.` : 'Tout le monde est prêt. Une seule personne lance la partie.';
     const act = on ? (r.me >= 0 ? button('go', 'resume', 'Revenir à la partie') : button('go', 'none', 'Attends la prochaine manche', 'disabled')) : m?.c == null ? button('go hot', 'seat', 'Choisir mon personnage', m ? '' : 'disabled') : button('go', 'begin', 'Commencer la partie', set.length < 3 || wait ? 'disabled' : '');
     return scr(-1, bar('Quitter', `${LEVELS[r.mode].n}, ${r.theme === 'any' ? 'surprise' : esc(r.theme)}`),
-      `<h2 tabindex="-1">Salle ${r.code}</h2>${qr}<p class="note">Scannez ce QR code, ou touchez « Rejoindre une salle » et tapez <b>${r.code}</b>.</p><ul class="folk" aria-label="Joueurs arrivés">${q.slice(0, 8).map((i, k) => `<li ${i === ME ? 'class="me"' : ''}>${p[i].c === null ? '<i>?</i>' : who(p[i].c)}<b>${on && on.ids.includes(i) ? on.ids.indexOf(i) + 1 : k + 1}</b>${i === ME ? '<small>Toi</small>' : on ? '' : `<button data-a="drop" data-v="${i}" aria-label="Retirer le joueur ${k + 1}">×</button>`}</li>`).join('')}</ul><p role="status" style="font-weight:500">${q.indexOf(ME) > 7 ? 'La salle est pleine : 8 joueurs au maximum.' : note}</p>${odd ? '<p class="err">Un téléphone a une autre version du jeu : les mots seraient différents. Rechargez la page ou mettez l\'appli à jour.</p>' : ''}${oops()}`,
+      `<h2 tabindex="-1">Salle ${r.code}</h2>${qr}<p class="note">Scannez ce QR code, ou touchez « Rejoindre une salle » et tapez <b>${r.code}</b>.</p><ul class="folk" aria-label="Joueurs arrivés">${q.slice(0, 8).map((i, k) => `<li ${i === ME ? 'class="me"' : ''}>${p[i].c === null ? '<i>?</i>' : who(p[i].c)}<b>${on && on.ids.includes(i) ? on.ids.indexOf(i) + 1 : k + 1}</b>${i === ME ? '<small>Toi</small>' : on ? '' : `<button data-a="drop" data-v="${i}" aria-label="Retirer le joueur ${k + 1}">×</button>`}</li>`).join('')}</ul><p role="status" style="font-weight:500">${q.indexOf(ME) > 7 ? 'La salle est pleine : 8 joueurs au maximum.' : note}</p>${odd ? '<p class="err">Un téléphone a une autre version du jeu : mots ou personnages peuvent différer. Rechargez la page ou mettez l\'appli à jour.</p>' : ''}${oops()}`,
       `${act}<div class="two">${button('alt', 'copy', 'Copier le lien', 'id="copy"')}${on ? button('alt', 'rules', 'Règles du jeu') : button('alt', 'seat', 'Changer de personnage', m?.c == null ? 'disabled' : '')}</div>`);
   },
   mine() {
