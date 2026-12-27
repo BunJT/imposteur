@@ -2576,25 +2576,44 @@ Danton=Grand orateur, il soulève les Parisiens. Il demande qu'on arrête les ex
 const PERSON = new Set("Batman|Iron Man|Harry Potter|Percy Jackson|Superman|Spider-Man|Shrek|Hulk|James Bond|Indiana Jones|Dracula|Frankenstein|Vaiana|Pikachu|Sonic|Bob l'éponge|Les Minions|Bambi|Cendrillon|Blanche-Neige|Mickey|Donald|Peppa Pig|Père Noël|Petite souris|King Kong|Rocky|Charlie Chaplin|Louis de Funès|Napoléon|Jules César|Cléopâtre|Marie-Antoinette|Louis XIV|Henri IV|Jeanne d'Arc|Vercingétorix|Christophe Colomb|Marco Polo|Zinédine Zidane|Kylian Mbappé|Usain Bolt|Carl Lewis|Rafael Nadal|Roger Federer|Teddy Riner|Tony Parker|Michael Jackson|Elvis Presley|Céline Dion|Édith Piaf|Omar Sy|Jamel Debbouze|Beyoncé|Rihanna|Stromae|Angèle|Albert Einstein|Marie Curie|Pablo Picasso|Vincent van Gogh|Victor Hugo|Molière|Son Goku|Naruto|Vegeta|Sasuke|Luffy|Natsu|Zoro|Tanjiro|Sailor Moon|Sakura, chasseuse de cartes|Saitama|Izuku Midoriya|Light Yagami|Détective Conan|Eren Jäger|Ken Kaneki|Nicky Larson|Cobra|Olivier Atton|Hanamichi Sakuragi|Doraemon|Totoro|Albator|Goldorak|Tom et Jerry|Titi et Grosminet|Scooby-Doo|Inspecteur Gadget|Raiponce|Mario|Luigi|Yoshi|Princesse Peach|Zelda|Link|Prince of Persia|Lara Croft|Nathan Drake|Pac-Man|Kirby|Donkey Kong|Crash Bandicoot|Bowser|Docteur Eggman|Rayman|Les Lapins crétins|Creeper|Enderman|Ryu|Scorpion|Master Chief|Samus|Kratos|Geralt de Riv|Ezio Auditore|Agent 47|Dracaufeu|Spyro|Steve de Minecraft|Les Sims|Lionel Messi|Cristiano Ronaldo|Léon Marchand|Laure Manaudou|Antoine Dupont|Sébastien Chabal|Michael Jordan|LeBron James|Pelé|Diego Maradona|Mohamed Ali|Mike Tyson|Michael Schumacher|Ayrton Senna|Serena Williams|Amélie Mauresmo|Le Petit Chaperon rouge|Boucle d'or|Le Chat botté|Le Petit Poucet|Pinocchio|Peter Pan|Robin des Bois|Zorro|Zeus|Thor|Minotaure|Centaure|Merlin|Nostradamus|Le roi Arthur|Ulysse|Yéti|Monstre du Loch Ness|Wonder Woman|Black Widow|Wolverine|Black Panther|Le Joker|Thanos|Daredevil|Docteur Strange|Flash|Aquaman|Gandalf|Dumbledore|Sherlock Holmes|Hercule Poirot|Deadpool|Venom|Frodon|Luke Skywalker|Gon Freecss|Edward Elric|Itachi Uchiha|Levi Ackerman|Jotaro Kujo|Kenshiro|Ranma|Inu-Yasha|Nezuko|Mikasa|San Gohan|Kakashi|Toad|Wario|Solid Snake|Sam Fisher|Sephiroth|Ganondorf|Ellie|Jill Valentine|Johnny Hallyday|Jean-Jacques Goldman|Daft Punk|David Guetta|Jul|Soprano|Mozart|Beethoven|Madonna|Lady Gaga|Bob Marley|Jimi Hendrix|Jacques Brel|Georges Brassens|Louis Armstrong|Ray Charles|Squeezie|Cyprien|Leonardo DiCaprio|Brad Pitt|Jean Dujardin|Dany Boon|Gad Elmaleh|Florence Foresti|Cyril Lignac|Philippe Etchebest|Marilyn Monroe|Brigitte Bardot|Léonard de Vinci|Michel-Ange|Elon Musk|Bill Gates|Coco Chanel|Karl Lagerfeld|Salvador Dalí|Frida Kahlo|Isaac Newton|Galilée|Sigmund Freud|Charles Darwin|Charles Baudelaire|Arthur Rimbaud|Charles de Gaulle|Winston Churchill|Charlemagne|Clovis|Gandhi|Nelson Mandela|Abraham Lincoln|Martin Luther King|Toutânkhamon|Ramsès II|Alexandre le Grand|Gengis Khan|Robespierre|Danton|Winnie l'ourson|Paddington|Bluey|Petit Ours Brun|Dora l'exploratrice|T'choupi".split('|'));
 
 /* ---------- Personnages ---------- */
+/* c : couleur du joueur (fond, pastille) ; f : couleur du corps si différente ; b : derrière le corps ; u : sous les yeux ;
+   x : par-dessus ; o : bouche ; l : cils ; t : trait clair sur corps sombre ; v : lunettes noires, relevées quand les yeux sont fermés */
 const O = 'stroke="#1e1a28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const LIPS = y => `<path d="M50 ${y}Q55 ${y - 7} 60 ${y - 3} 65 ${y - 7} 70 ${y} 60 ${y + 10} 50 ${y}Z" fill="#d3123f" stroke-width="3" ${O}/>`;
 const CH = [
-  { c: '#ff6b57', d: 'M20 192V84a40 40 0 0 1 80 0V192Z', y: 88, s: 15, x: `<path d="M34 50V26q0-8 8-8H78q8 0 8 8V50Z" fill="#1e1a28"/><path d="M20 51H100" ${O} stroke-width="9"/><path d="M36 42H84" stroke="#ff6b57" stroke-width="6"/>` },
-  { c: '#55b4ff', d: 'M8 192V146a52 46 0 0 1 104 0V192Z', y: 140, s: 17, x: `<path d="M60 100V78" ${O}/><circle cx="60" cy="70" r="9" fill="#ffcd38" ${O}/>` },
-  { c: '#5fd07a', d: 'M12 192C8 152 32 124 34 84a26 26 0 0 1 52 0C88 124 112 152 108 192Z', y: 88, s: 13, x: '', g: 1 },
-  { c: '#ff9ad1', d: 'M16 192V112q0-16 16-16H88q16 0 16 16V192Z', y: 130, s: 17, x: `<path d="M60 92 36 78V106ZM60 92 84 78V106Z" fill="#ff4f7d" ${O}/><circle cx="60" cy="92" r="6" fill="#fff" ${O}/>` },
-  { c: '#ffa03a', d: 'M30 192V46a30 30 0 0 1 60 0V192Z', y: 54, s: 13, x: `<path d="M60 76C50 70 40 74 36 84 48 88 56 86 60 80 64 86 72 88 84 84 80 74 70 70 60 76Z" fill="#1e1a28"/>`, m: 1 },
-  { c: '#b69aff', d: 'M14 192V88L32 110 46 78 60 106 74 78 88 110 106 88V192Z', y: 134, s: 17, x: '' },
-  { c: '#3fd3c4', d: 'M10 192C6 116 38 72 60 72s54 44 50 120Z', y: 124, s: 15, x: `<path d="M28 98C32 70 46 62 60 62s28 8 32 36Z" fill="#ff6a4d" ${O}/><path d="M26 98H112" ${O} stroke-width="8"/>` },
-  { c: '#f4f1ea', d: 'M20 192V68L42 90H78L100 68V192Z', y: 118, s: 16, x: `<path d="M22 136 6 132M22 144 6 147M98 136 114 132M98 144 114 147" ${O} stroke-width="3"/>` }
+  { n: 'La dame', c: '#ff9ad1', d: 'M12 192C14 162 28 148 28 122V86a32 32 0 0 1 64 0V122C92 148 106 162 108 192Z', y: 92, s: 14, l: 1, o: LIPS(114),
+    b: `<path d="M60 34C24 34 12 64 15 98 16 116 12 126 6 132 20 142 34 138 38 128H82C86 138 100 142 114 132 108 126 104 116 105 98 108 64 96 34 60 34Z" fill="#6b3420" ${O}/>`,
+    x: `<path d="M27 90C26 62 42 50 62 50S94 62 93 90C84 84 76 76 71 64 62 76 46 84 27 90Z" fill="#6b3420" ${O}/><circle cx="26" cy="110" r="5.5" fill="#fff" stroke-width="3" ${O}/><circle cx="94" cy="110" r="5.5" fill="#fff" stroke-width="3" ${O}/>` },
+  { n: 'Le monsieur', c: '#55b4ff', d: 'M18 192V92a42 42 0 0 1 84 0V192Z', y: 84, s: 15, o: `<path d="M60 105C50 98 38 102 33 113 46 118 55 115 60 109 65 115 74 118 87 113 82 102 70 98 60 105Z" fill="#1e1a28"/>`,
+    x: `<path d="M33 57C32 28 42 16 60 16s28 12 27 41Z" fill="#4a4358" ${O}/><path d="M33 47H87" stroke="#ff6a4d" stroke-width="8"/><path d="M17 58H103" stroke-width="9" ${O}/><path d="M60 126 43 117V135ZM60 126 77 117V135Z" fill="#ff6a4d" stroke-width="3" ${O}/>` },
+  { n: 'La femme masquée', c: '#ff6b57', t: '#ffcd38', d: 'M14 192C16 162 28 148 28 122V84a32 32 0 0 1 64 0V122C92 148 104 162 106 192Z', y: 88, s: 16, o: LIPS(116),
+    b: `<path d="M70 50C92 8 126 34 116 78 112 98 122 112 112 134 94 126 92 104 96 84Z" fill="#3b2a6b" ${O}/>`,
+    u: `<path d="M13 68C30 72 48 74 60 82 72 74 90 72 107 68 106 98 82 114 60 100 38 114 14 98 13 68Z" fill="#1e1a28" stroke="#ffcd38" stroke-width="3.5" stroke-linejoin="round"/>`,
+    x: `<path d="M27 74C26 52 42 44 60 44S94 52 93 74C84 62 74 58 52 58 42 60 32 64 27 74Z" fill="#3b2a6b" ${O}/><path d="M76 46 92 40" stroke="#ffcd38" stroke-width="7" stroke-linecap="round"/>` },
+  { n: 'Le chien', c: '#ffb04a', d: 'M16 192V92a44 44 0 0 1 88 0V192Z', y: 88, s: 17,
+    u: `<ellipse cx="78" cy="87" rx="18" ry="20" fill="#8a4b24"/>`,
+    o: `<path d="M53 122v6a7 7 0 0 0 14 0v-6Z" fill="#ff7d9c" stroke-width="3" ${O}/><ellipse cx="60" cy="113" rx="22" ry="13" fill="#fff4df"/><ellipse cx="60" cy="106" rx="9" ry="6.5" fill="#1e1a28"/><path d="M60 112v7M60 119q-7 6-13 0M60 119q7 6 13 0" fill="none" stroke-width="3" ${O}/>`,
+    x: `<path d="M30 58C8 48-2 78 4 106 8 122 24 120 26 104 28 86 38 74 30 58ZM90 58C112 48 122 78 116 106 112 122 96 120 94 104 92 86 82 74 90 58Z" fill="#8a4b24" ${O}/>` },
+  { n: 'Le chat noir', c: '#aeb9d6', f: '#2f2a3b', t: '#f4f1ea', d: 'M20 192V64L42 88H78L100 64V192Z', y: 114, s: 17, e: '#ffe14a',
+    o: `<path d="M55 126H65L60 132Z" fill="#ff9ad1"/><path d="M60 132q-6 7-12 1M60 132q6 7 12 1" fill="none" stroke="#f4f1ea" stroke-width="3" ${O}/>`,
+    x: `<path d="M27 82V98L38 94ZM93 82V98L82 94Z" fill="#ff9ad1"/><path d="M19 128 3 123M19 136 3 139M101 128 117 123M101 136 117 139" stroke-width="3" ${O}/>` },
+  { n: 'Le violet à lunettes noires', c: '#a57bff', d: 'M24 192V80a36 36 0 0 1 72 0V192Z', y: 84, s: 16, v: 1, o: `<path d="M53 111q11 5 17-4" fill="none" ${O}/>`,
+    b: `<path d="M96 104v2" ${O}/>`,
+    x: `<path d="M23 72C12 40 34 10 78 4 70 12 84 16 106 12 96 22 108 42 97 70 88 54 58 50 23 72Z" fill="#2fe0c4" ${O}/><path d="M40 44C50 30 62 24 76 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="97" cy="104" r="6" fill="none" stroke="#1e1a28" stroke-width="6.5"/><circle cx="97" cy="104" r="6" fill="none" stroke="#ffcd38" stroke-width="3"/><path d="M27 118Q60 140 93 118" fill="none" stroke="#1e1a28" stroke-width="8"/><path d="M27 118Q60 140 93 118" fill="none" stroke="#ffcd38" stroke-width="4" stroke-dasharray="5 2.5"/>` },
+  { n: 'Le caramel', c: '#d09355', d: 'M20 192V98a40 40 0 0 1 80 0V192Z', y: 100, s: 16,
+    x: `<path d="M20 98C8 92 8 76 20 72 16 56 32 46 44 51 52 38 72 38 78 50 94 44 108 58 101 72 112 78 112 92 100 98 96 86 88 82 80 80 72 86 64 82 58 78 48 86 38 82 34 82 26 84 22 90 20 98Z" fill="#4f2d1b" ${O}/><circle cx="32" cy="117" r="6" fill="#ff7a5c" opacity=".6"/><circle cx="88" cy="117" r="6" fill="#ff7a5c" opacity=".6"/>` },
+  { n: 'Le vert à lunettes', c: '#5fd07a', d: 'M12 192C8 152 32 124 34 84a26 26 0 0 1 52 0C88 124 112 152 108 192Z', y: 88, s: 13, g: 1, x: '' }
 ];
-const CN = ['Le rouge au chapeau', 'Le bleu à antenne', 'Le vert à lunettes', 'Le rose à nœud', 'L\'orange à moustache', 'Le violet couronné', 'Le turquoise à casquette', 'Le chat blanc'];
 let uid = 0;
 const who = (i, shut) => {
-  const k = CH[i], id = 'c' + uid++, e = [60 - k.s, 60 + k.s];
+  const k = CH[i], id = 'c' + uid++, e = [60 - k.s, 60 + k.s], y = k.y, T = k.t ? ` stroke="${k.t}"` : '';
+  const pen = T ? O.replace(/stroke="[^"]*"/, T) : O;
+  const lash = k.l ? `<path d="M${e[0] - 9} ${y - 3}l-7-4M${e[0] - 9} ${y + 3}l-8 0M${e[1] + 9} ${y - 3}l7-4M${e[1] + 9} ${y + 3}l8 0" stroke-width="3" ${O}/>` : '';
+  const shades = k.v ? `<g${shut ? ' transform="translate(0 -30)"' : ''}><path d="M25 ${y - 11}H95" ${O}/><path d="M28 ${y - 11}H57V${y}a14.5 14.5 0 0 1-29 0ZM63 ${y - 11}H92V${y}a14.5 14.5 0 0 1-29 0Z" fill="#1e1a28" ${O}/><path class="look" d="M36 ${y + 5}l9-11M71 ${y + 5}l9-11" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>` : '';
   const eyes = shut
-    ? e.map(x => `<path d="M${x - 8} ${k.y}q8 7 16 0" fill="none" ${O}/>`).join('')
-    : e.map(x => `<circle cx="${x}" cy="${k.y}" r="10" fill="#fff" ${O} stroke-width="3"/>`).join('') + `<g class="look">${e.map(x => `<circle cx="${x}" cy="${k.y}" r="4.6" fill="#1e1a28"/>`).join('')}</g>`;
-  return `<svg viewBox="0 0 120 192" aria-hidden="true"><clipPath id="${id}"><path d="${k.d}"/></clipPath><path d="${k.d}" fill="${k.c}"/><g clip-path="url(#${id})"><path d="M78 0H120V192H64Q92 120 78 0Z" fill="#1e1a28" opacity=".14"/><path d="${k.d}" fill="none" stroke="#fff" stroke-width="13" opacity=".35" transform="translate(5 4)"/></g><path d="${k.d}" fill="none" ${O}/>${eyes}${k.g ? e.map(x => `<circle cx="${x}" cy="${k.y}" r="13" fill="none" ${O}/>`).join('') : ''}${k.m ? '' : `<path d="M52 ${k.y + 21}q8 5 16 0" fill="none" ${O}/>`}${k.x}</svg>`;
+    ? e.map(x => `<path d="M${x - 8} ${y}q8 7 16 0" fill="none" ${pen}/>`).join('')
+    : k.v ? '' : e.map(x => `<circle cx="${x}" cy="${y}" r="10" fill="${k.e || '#fff'}" stroke-width="3" ${O}/>`).join('') + `<g class="look">${e.map(x => k.e ? `<ellipse cx="${x}" cy="${y}" rx="2.8" ry="7" fill="#1e1a28"/>` : `<circle cx="${x}" cy="${y}" r="4.6" fill="#1e1a28"/>`).join('')}</g>`;
+  return `<svg viewBox="0 0 120 192" aria-hidden="true"><clipPath id="${id}"><path d="${k.d}"/></clipPath>${k.b || ''}<path d="${k.d}" fill="${k.f || k.c}"/><g clip-path="url(#${id})"><path d="M78 0H120V192H64Q92 120 78 0Z" fill="#1e1a28" opacity=".14"/><path d="${k.d}" fill="none" stroke="#fff" stroke-width="13" opacity="${k.f ? .16 : .35}" transform="translate(5 4)"/></g><path d="${k.d}" fill="none" ${O}/>${k.u || ''}${lash}${eyes}${k.g ? e.map(x => `<circle cx="${x}" cy="${y}" r="13" fill="none" ${O}/>`).join('') : ''}${k.o || `<path d="M52 ${y + 21}q8 5 16 0" fill="none" ${O}/>`}${k.x}${shades}</svg>`;
 };
 
 /* ---------- État ---------- */
@@ -2884,7 +2903,7 @@ const dropHash = () => { try { if (location.hash) history.replaceState(null, '',
 const bar = (back, label, menu = 1) => `<div class="bar">${back ? `<button class="nav" data-a="back"><span aria-hidden="true">‹</span> ${back}</button>` : '<span></span>'}<span class="where">${label}</span>${menu ? '<button class="nav" data-a="menu">Menu</button>' : '<span></span>'}</div>`;
 const place = () => S.room ? `Manche ${S.room.state.round}` : esc(S.g.t);
 /* la pancarte arrive juste sous le visage, quelle que soit la taille du personnage */
-const hold = (c, shut, sign, k = '') => `<div class="hold ${k}" style="--o:${(1 - (Math.max(CH[c].y, 100) + 34) / 192).toFixed(3)}">${who(c, shut)}<div class="sign">${sign}</div></div>`;
+const hold = (c, shut, sign, k = '') => `<div class="hold ${k}" style="--p:${CH[c].f || CH[c].c};--o:${(1 - (Math.max(CH[c].y, 100) + 34) / 192).toFixed(3)}">${who(c, shut)}<div class="sign">${sign}</div></div>`;
 const scr = (c, top, mid, acts) => `<div class="scr" style="--p:${c < 0 ? 'var(--wall)' : CH[c].c}"><div class="wrap">${top}<div class="mid">${S.room && !online() ? `<p class="off" role="status">${net?.late ? "Pas de connexion. Vérifie internet : l'écran ne suit plus les autres." : 'Connexion à la salle…'}</p>` : ''}${mid}</div><div class="acts">${acts}</div></div></div>`;
 const line = (list, shut) => `<div class="row wrap">${list.map(c => `<figure>${who(c, shut)}</figure>`).join('')}</div>`;
 const chip = (a, v, label, on) => `<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
@@ -2937,7 +2956,7 @@ const V = {
     return scr(mineC ?? -1, bar('La salle', 'Salle ' + r.code),
       `<h2 tabindex="-1">${m ? `Tu es le joueur ${playing() && r.me >= 0 ? r.me + 1 : k}` : 'Bienvenue !'}</h2><p>Choisis le personnage qui te plaît.</p>${oops()}<div class="seats">${CH.map((x, c) => {
         const o = owner(c), other = o && o !== ME;
-        return `<button data-a="sit" data-v="${c}" style="--p:${x.c}" aria-pressed="${c === mineC}" ${other || !m ? 'disabled' : ''} class="${other ? 'gone' : ''}" aria-label="${CN[c]}${other ? ', déjà pris' : c === mineC ? ', ton personnage' : ''}">${who(c, other)}<b>${other ? 'Pris' : c === mineC ? 'Toi' : 'Libre'}</b></button>`;
+        return `<button data-a="sit" data-v="${c}" style="--p:${x.c}" aria-pressed="${c === mineC}" ${other || !m ? 'disabled' : ''} class="${other ? 'gone' : ''}" aria-label="${x.n}${other ? ', déjà pris' : c === mineC ? ', ton personnage' : ''}">${who(c, other)}<b>${other ? 'Pris' : c === mineC ? 'Toi' : 'Libre'}</b></button>`;
       }).join('')}</div>`, button('go', 'lobby', mineC === null ? 'Choisis un personnage' : 'Valider', mineC === null ? 'disabled' : ''));
   },
   lobby() {
