@@ -2962,7 +2962,6 @@ const V = {
         <button class="alt" data-a="join">Rejoindre une salle</button></section>
       <section><h3>Inviter des amis</h3>
         ${button('alt', 'share', 'Copier le lien du jeu', 'id="share" aria-live="polite"')}
-        ${appli ? button('alt', 'give', "Envoyer l'appli à un ami") + '<p class="note">Envoie le fichier de l\'appli par Bluetooth, Quick Share, WhatsApp… Pour téléphones Android.</p>' : iphone ? '' : `<a class="alt" href="Imposteur.apk" download="Imposteur.apk">Télécharger l'appli Android</a><p class="note">L'appli marche sans internet avec un seul téléphone.</p>`}</section>
       <section>${button('alt', 'rules', 'Règles du jeu')}${appli ? button('txt', 'update', "Mettre l'appli à jour") : ''}</section>
     </div>`,
   setup() {
